@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SL1WED</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+
+body{
+  background:#050505;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* 🔥 3D BACKGROUND */
+body::before{
+  content:"";
+  position:fixed;
+  width:1000px;
+  height:1000px;
+  top:-300px;
+  right:-300px;
+  background:radial-gradient(circle, rgba(140,80,255,0.25), transparent 60%);
+  filter:blur(140px);
+  animation:moveBg 12s infinite alternate ease-in-out;
+  z-index:-2;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  width:800px;
+  height:800px;
+  bottom:-200px;
+  left:-200px;
+  background:radial-gradient(circle, rgba(120,50,255,0.2), transparent 60%);
+  filter:blur(120px);
+  animation:moveBg2 14s infinite alternate ease-in-out;
+  z-index:-2;
+}
+
+@keyframes moveBg{
+  from{transform:translate(0,0);}
+  to{transform:translate(-80px,60px);}
+}
+
+@keyframes moveBg2{
+  from{transform:translate(0,0);}
+  to{transform:translate(60px,-50px);}
+}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:space-between;
+  padding:25px 60px;
+  border-bottom:1px solid #111;
+}
+
+.logo span{
+  color:#8c50ff;
+  animation:glow 2s infinite alternate;
+}
+
+/* 🔥 GLOW ANIMATION */
+@keyframes glow{
+  from{text-shadow:0 0 5px #8c50ff;}
+  to{text-shadow:0 0 25px #8c50ff,0 0 40px #8c50ff;}
+}
+
+/* NAV LINKS */
+.nav-links a{
+  margin-left:30px;
+  opacity:.5;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.nav-links a.active{
+  opacity:1;
+}
+
+/* SECTIONS */
+.section{
+  display:none;
+  padding:80px 60px;
+  opacity:0;
+  transform:translateY(20px);
+  transition:.4s;
+}
+
+.section.active{
+  display:block;
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* HERO */
+.hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.hero-left h1{
+  font-size:70px;
+  font-weight:800;
+}
+
+.hero-left span{
+  color:#8c50ff;
+  animation:glow 2s infinite alternate;
+}
+
+.hero-left p{
+  margin-top:20px;
+  opacity:.6;
+}
+
+/* BUTTONS */
+.btn{
+  padding:15px 25px;
+  border-radius:12px;
+  margin-right:15px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  transition:.3s;
+}
+
+.btn-primary{
+  background:#8c50ff;
+}
+
+.btn-primary:hover{
+  box-shadow:0 0 25px #8c50ff;
+  transform:translateY(-2px);
+}
+
+.btn-secondary{
+  border:1px solid #222;
+}
+
+/* DISCORD */
+.discord-img{
+  width:22px;
+  height:22px;
+}
+
+/* TERMINAL */
+.terminal{
+  width:420px;
+  background:#0a0a0a;
+  border:1px solid #222;
+  border-radius:15px;
+  padding:20px;
+  box-shadow:0 0 40px rgba(140,80,255,0.2);
+}
+
+.terminal pre{
+  color:#ccc;
+  font-size:14px;
+}
+
+/* STORE */
+.products{
+  display:flex;
+  gap:30px;
+  margin-top:50px;
+}
+
+.product{
+  flex:1;
+  padding:30px;
+  border-radius:20px;
+  background:#0a0a0a;
+  border:1px solid #111;
+  transition:.3s;
+}
+
+.product:hover{
+  border-color:#8c50ff;
+  box-shadow:0 0 30px rgba(140,80,255,0.4);
+  transform:translateY(-5px);
+}
+
+.price{
+  color:#8c50ff;
+  font-size:30px;
+  margin:10px 0;
+}
+
+.buy{
+  width:100%;
+  padding:12px;
+  border:1px solid #8c50ff;
+  background:transparent;
+  color:#8c50ff;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.buy:hover{
+  background:#8c50ff;
+  color:#fff;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  background:rgba(0,0,0,.85);
+  opacity:0;
+  transition:.3s;
+}
+
+.modal.show{
+  display:flex;
+  opacity:1;
+}
+
+.modal-content{
+  width:420px;
+  background:#0a0a0a;
+  padding:30px;
+  border-radius:15px;
+  border:1px solid #222;
+  transform:scale(.8);
+  transition:.3s;
+}
+
+.modal.show .modal-content{
+  transform:scale(1);
+}
+
+/* INPUT */
+input{
+  width:100%;
+  padding:12px;
+  margin-top:15px;
+  background:#111;
+  border:none;
+  color:#fff;
+  border-radius:8px;
+}
+
+/* BUTTON */
+.generate{
+  margin-top:20px;
+  width:100%;
+  padding:12px;
+  background:#8c50ff;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* RESULT */
+.code-box{
+  margin-top:20px;
+  padding:15px;
+  border:1px solid #8c50ff;
+  border-radius:10px;
+  opacity:0;
+  transform:translateY(10px);
+  transition:.4s;
+}
+
+.code-box.show{
+  opacity:1;
+  transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">SL1<span>WED</span></div>
+  <div class="nav-links">
+    <a class="active" onclick="tab('home',this)">HOME</a>
+    <a onclick="tab('store',this)">STORE</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="section active">
+
+<div class="hero">
+<div class="hero-left">
+
+<h1>LUAS AND CFGS <br> BY <span>SL1WED</span></h1>
+<p>Premium configs & LUA scripts.</p>
+
+<div style="margin-top:30px;">
+<a href="https://discord.gg/4NsxzQPvA" target="_blank" class="btn btn-primary">
+  <img src="Discord.png" class="discord-img">
+  DISCORD
+</a>
+
+<div class="btn btn-secondary" onclick="goStore()">STORE</div>
+</div>
+
+</div>
+
+<div class="terminal">
+<pre id="terminalText"></pre>
+</div>
+</div>
+
+</div>
+
+<!-- STORE -->
+<div id="store" class="section">
+
+<h1>THE <span style="color:#8c50ff">ARMORY</span></h1>
+
+<div class="products">
+
+<div class="product">
+<h2>Sl1wed.lua</h2>
+<div class="price">$15</div>
+<button class="buy" onclick="openModal('Sl1wed.lua',15)">PURCHASE</button>
+</div>
+
+<div class="product">
+<h2>CFG PACK</h2>
+<div class="price">$5</div>
+<button class="buy" onclick="openModal('CFG PACK',5)">PURCHASE</button>
+</div>
+
+</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-content">
+
+<h2 id="productTitle"></h2>
+
+<p>Send payment via PayPal:</p>
+<b>btwdodson@gmail.com</b>
+
+<input id="userEmail" placeholder="Your email">
+
+<button class="generate" onclick="generateCode()">GENERATE ORDER CODE</button>
+
+<div id="result" class="code-box"></div>
+
+</div>
+</div>
+
+<script>
+function tab(id,el){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+setTimeout(()=>document.getElementById(id).classList.add('active'),50);
+document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+el.classList.add('active');
+}
+
+function goStore(){
+tab('store', document.querySelectorAll('.nav-links a')[1]);
+}
+
+function openModal(product, price){
+document.getElementById('modal').classList.add('show');
+document.getElementById('productTitle').innerText = product+" - $"+price;
+window.currentPrice=price;
+}
+
+function generateCode(){
+const email=document.getElementById("userEmail").value;
+if(!email){alert("Enter email");return;}
+
+const box=document.getElementById("result");
+box.classList.add("show");
+box.innerHTML="Processing...";
+
+setTimeout(()=>{
+const code=crypto.randomUUID().slice(0,12).toUpperCase();
+
+box.innerHTML=`
+<b>ORDER CODE:</b><br>${code}<br><br>
+1. Send $${window.currentPrice} to <b>btwdodson@gmail.com</b><br>
+2. Put code in PayPal NOTE<br>
+3. Wait for delivery<br><br>
+EMAIL: ${email}
+`;
+},1200);
+}
+
+/* TERMINAL */
+const lines=[
+"$ ./inject --config rage",
+"> Loading kernel... OK",
+"> Patching memory... OK",
+"> Engine sync... 100%",
+"",
+"$ ready_"
+];
+
+let i=0,j=0,current="";
+function type(){
+if(i<lines.length){
+if(j<lines[i].length){
+current+=lines[i][j];
+document.getElementById("terminalText").innerHTML=current+"|";
+j++;
+setTimeout(type,20);
+}else{
+current+="\n";i++;j=0;
+setTimeout(type,200);
+}
+}}
+type();
+</script>
+
+</body>
+</html>
